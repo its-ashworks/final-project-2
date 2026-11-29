@@ -390,7 +390,7 @@ body::before {
         height: auto;
 
         left: 50%;
-        top: 30%;
+        top: 10%;
         transform: translate(-50%, -50%) rotate(-33deg);
     }
 
