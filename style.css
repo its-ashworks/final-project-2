@@ -376,3 +376,27 @@ body::before {
         0 0 30px rgba(194, 13, 61, 0.2);
 }
 
+@media screen and (max-width: 600px) {
+
+    .hero,
+    .hero-content {
+        min-height: 85svh;
+    }
+
+    .hero-chilli,
+    .hero-chilli-front {
+        width: 125vw;
+        max-width: none;
+        height: auto;
+
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(-20deg);
+    }
+
+    .hero h1 {
+        font-size: clamp(85px, 24vw, 145px);
+        white-space: nowrap;
+        z-index: 2;
+    }
+}
