@@ -354,7 +354,7 @@ body::before {
 
 .hero-chilli,
 .hero-chilli-front {
-    transform: rotate(-20deg);
+    transform: rotate(-33deg);
     transform-origin: center;
 }
 
@@ -385,7 +385,7 @@ body::before {
 
     .hero-chilli,
     .hero-chilli-front {
-        width: 125vw;
+        width: 200vw;
         max-width: none;
         height: auto;
 
