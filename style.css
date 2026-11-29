@@ -209,10 +209,10 @@ body::before {
 
     background-image: url("paper-grain.svg");
     background-repeat: repeat;
-    background-size: 100px 100px;
+    background-size: 80px 80px;
 
-    opacity: 0.30;
-    mix-blend-mode: soft-light;
+    opacity: 10.0;
+    mix-blend-mode: screen;
 
     pointer-events: none;
     z-index: 9998;
