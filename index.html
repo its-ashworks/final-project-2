@@ -7,10 +7,12 @@
     <title>Mirchi | Taste of Bihar</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- Loading Screen -->
     <div class="loader" id="loader">
         <div class="loader-dots">
             <span></span>
@@ -21,30 +23,45 @@
         </div>
     </div>
 
-    <!-- Website Header -->
-    <header class="header">
+<header class="header" id="home">
 
-        <!-- Brand Logo -->
-        <a href="#" class="logo">
-            <img src="mirchi-logo.png" alt="Mirchi - Taste of Bihar">
-        </a>
+    <a href="#home" class="logo">
+        <img src="mirchi-logo.png" alt="Mirchi - Taste of Bihar">
+    </a>
 
-        <!-- Right Navigation -->
-        <div class="header-right">
+    <div class="header-right nav-glass">
 
-            <a href="#contact" class="contact-btn">
-                Contact
-            </a>
+        <a href="#home" class="home-btn">Home</a>
 
-            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+        <a href="#contact" class="contact-btn">Contact</a>
 
-        </div>
+        <button class="menu-btn" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-    </header>
+    </div>
+
+</header>
+
+<div class="restaurant-status">
+    <span class="status-dot" id="statusDot"></span>
+
+    <span class="status-text" id="statusText">
+        CHECKING...
+    </span>
+
+    <span class="status-time" id="statusTime"></span>
+</div>
+
+<section class="hero">
+    <div class="hero-content">
+        <img src="chilli.png" alt="Red chilli" class="hero-chilli">
+        <h1>मिर्ची</h1>
+    </div>
+</section>
+
 
     <script src="script.js"></script>
 </body>

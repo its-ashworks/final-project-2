@@ -1,12 +1,14 @@
 
-/* Basic Reset */
 :root {
-    --main: #000000;
-    --crimson: #14213D;
-    --highlight: #FCA311;
-    --shadow-red: #E5E5E5;
-    --cream: #FFFFFF;
+    --main: #100D0D;
+    --burgundy: #241010;
+    --crimson: #8F092A;
+    --highlight: #C20D3D;
+
+    --cream: #FFF0D9;
+    --white: #F7F5F2;
 }
+
 * {
     margin: 0;
     padding: 0;
@@ -16,13 +18,14 @@
 body {
     background-color: var(--main);
     color: var(--cream);
+    position: relative;
+    isolation: isolate;
 }
 
-/* Loading Screen */
 .loader {
     position: fixed;
     inset: 0;
-    background-color: #212020;
+    background-color: var(--main);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -46,15 +49,14 @@ body {
     position: absolute;
     width: 5px;
     height: 5px;
-    background-color: #C20D3D;
+    background-color: var(--highlight);
     border-radius: 50%;
 
-    box-shadow: 
+    box-shadow:
         0 0 6px rgba(194, 13, 61, 0.45),
         0 0 12px rgba(194, 13, 61, 0.18);
 }
 
-/* Five dots arranged in a circle */
 .loader-dots span:nth-child(1) {
     top: 0;
     left: 50%;
@@ -91,18 +93,17 @@ body {
     }
 }
 
-/* Header */
 .header {
     width: 100%;
     padding: 25px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-/* Logo */
 .logo img {
     width: 125px;
     height: auto;
@@ -110,40 +111,69 @@ body {
     object-fit: contain;
 }
 
-/* Right Side */
-.header-right {
+.nav-glass {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 19px;
+
+    padding: 6px 9px 6px 15px;
+
+    background: rgba(36, 16, 16, 0.45);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 240, 217, 0.12);
+
+    border-radius: 50px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+    transition: background 0.3s ease,
+                border-color 0.3s ease;
 }
 
-/* Contact Button */
+.home-btn {
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    transition: color 0.3s ease;
+}
+
+.home-btn:hover {
+    color: var(--highlight);
+}
+
 .contact-btn {
     text-decoration: none;
-    color: #FFF0D9;
+    color: var(--cream);
     font-size: 14px;
     letter-spacing: 0.5px;
-    padding: 10px 20px;
-    border: 1px solid rgba(255, 240, 217, 0.35);
-    border-radius: 30px;
-    transition: all 0.3s ease;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    transition: color 0.3s ease;
 }
 
 .contact-btn:hover {
-    background-color: #B90C33;
-    border-color: #B90C33;
+    color: var(--highlight);
 }
 
-/* Menu Button */
 .menu-btn {
     width: 38px;
     height: 38px;
+
     background: none;
     border: none;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-end;
+
     gap: 6px;
     cursor: pointer;
 }
@@ -151,12 +181,13 @@ body {
 .menu-btn span {
     display: block;
     height: 2px;
-    background-color: #FFF0D9;
+    background-color: var(--cream);
     border-radius: 5px;
     transition: width 0.3s ease;
 }
 
-.menu-btn span:nth-child(1) {
+.menu-btn span:nth-child(1),
+.menu-btn span:nth-child(3) {
     width: 27px;
 }
 
@@ -164,15 +195,10 @@ body {
     width: 20px;
 }
 
-.menu-btn span:nth-child(3) {
-    width: 27px;
-}
-
 .menu-btn:hover span:nth-child(2) {
     width: 27px;
 }
 
-/* Mobile Responsive */
 @media (max-width: 600px) {
 
     .header {
@@ -183,23 +209,33 @@ body {
         width: 100px;
     }
 
-    .header-right {
-        gap: 15px;
+    .nav-glass {
+        gap: 13px;
+        padding: 6px 9px 6px 13px;
+    }
+
+    .home-btn {
+        font-size: 12px;
     }
 
     .contact-btn {
         font-size: 12px;
-        padding: 8px 14px;
+        padding: 8px 13px;
     }
 
-}
+    .menu-btn {
+        width: 30px;
+        height: 34px;
+    }
 
+    .menu-btn span:nth-child(1),
+    .menu-btn span:nth-child(3) {
+        width: 23px;
+    }
 
-/* Paper Grain Texture */
-
-body {
-    position: relative;
-    isolation: isolate;
+    .menu-btn span:nth-child(2) {
+        width: 17px;
+    }
 }
 
 body::before {
@@ -209,11 +245,120 @@ body::before {
 
     background-image: url("paper-grain.svg");
     background-repeat: repeat;
-    background-size: 80px 80px;
+    background-size: 180px 180px;
 
-    opacity: 10.0;
+    opacity: 0.12;
     mix-blend-mode: screen;
 
     pointer-events: none;
     z-index: 9998;
+}
+
+.restaurant-status {
+    display: flex;
+    align-items: center;
+    justify-content: centre;
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+    margin: 10px 0 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #999;
+    flex-shrink: 0;
+}
+
+.status-text {
+    color: var(--cream);
+    font-weight: 600;
+}
+
+.status-time {
+    color: rgba(255, 240, 217, 0.6);
+    letter-spacing: 0.3px;
+}
+
+.restaurant-status.is-open .status-dot {
+    background: #45C477;
+    box-shadow: 0 0 8px rgba(69, 196, 119, 0.6);
+}
+
+.restaurant-status.is-closed .status-dot {
+    background: var(--highlight);
+    box-shadow: 0 0 8px rgba(194, 13, 61, 0.5);
+}
+
+.restaurant-status {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 10px 0 20px !important;
+    text-align: center !important;
+    position: relative;
+    left: 0;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--main);
+}
+
+.hero-content {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 75vh;
+}
+
+.hero-chilli {
+    position: absolute;
+    width: 75%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+    z-index: 1;
+}
+
+
+.hero h1 {
+    position: relative;
+    z-index: 2;
+
+    font-family: "Mukta", sans-serif;
+    font-size: clamp(110px, 20vw, 230px);
+    font-weight: 800;
+    line-height: 1;
+
+    color: #FFF0D9;
+    text-align: center;
+    margin: 0;
+
+    text-shadow:
+        0 4px 0 rgba(143, 9, 42, 0.5),
+        0 0 30px rgba(194, 13, 61, 0.2);
+}
+
+/* Vertical chilli on mobile */
+
+@media screen and (max-width: 600px) {
+    .hero-chilli {
+        width: 85vh;
+        max-width: none;
+        height: auto;
+        transform: rotate(40deg);
+    }
 }
