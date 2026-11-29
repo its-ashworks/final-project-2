@@ -1,0 +1,219 @@
+
+/* Basic Reset */
+:root {
+    --main: #000000;
+    --crimson: #14213D;
+    --highlight: #FCA311;
+    --shadow-red: #E5E5E5;
+    --cream: #FFFFFF;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--main);
+    color: var(--cream);
+}
+
+/* Loading Screen */
+.loader {
+    position: fixed;
+    inset: 0;
+    background-color: #212020;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-dots {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    animation: rotate 1.4s linear infinite;
+}
+
+.loader-dots span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background-color: #C20D3D;
+    border-radius: 50%;
+
+    box-shadow: 
+        0 0 6px rgba(194, 13, 61, 0.45),
+        0 0 12px rgba(194, 13, 61, 0.18);
+}
+
+/* Five dots arranged in a circle */
+.loader-dots span:nth-child(1) {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.loader-dots span:nth-child(2) {
+    top: 24%;
+    right: 0;
+}
+
+.loader-dots span:nth-child(3) {
+    bottom: 5%;
+    right: 15%;
+}
+
+.loader-dots span:nth-child(4) {
+    bottom: 5%;
+    left: 15%;
+}
+
+.loader-dots span:nth-child(5) {
+    top: 24%;
+    left: 0;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Header */
+.header {
+    width: 100%;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Logo */
+.logo img {
+    width: 125px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* Right Side */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Contact Button */
+.contact-btn {
+    text-decoration: none;
+    color: #FFF0D9;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 240, 217, 0.35);
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+    background-color: #B90C33;
+    border-color: #B90C33;
+}
+
+/* Menu Button */
+.menu-btn {
+    width: 38px;
+    height: 38px;
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    display: block;
+    height: 2px;
+    background-color: #FFF0D9;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.menu-btn span:nth-child(1) {
+    width: 27px;
+}
+
+.menu-btn span:nth-child(2) {
+    width: 20px;
+}
+
+.menu-btn span:nth-child(3) {
+    width: 27px;
+}
+
+.menu-btn:hover span:nth-child(2) {
+    width: 27px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    .header {
+        padding: 20px 5%;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .header-right {
+        gap: 15px;
+    }
+
+    .contact-btn {
+        font-size: 12px;
+        padding: 8px 14px;
+    }
+
+}
+
+
+/* Paper Grain Texture */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url("paper-grain.svg");
+    background-repeat: repeat;
+    background-size: 100px 100px;
+
+    opacity: 0.30;
+    mix-blend-mode: soft-light;
+
+    pointer-events: none;
+    z-index: 9998;
+}
