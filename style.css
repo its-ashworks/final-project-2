@@ -311,7 +311,7 @@ body::before {
     justify-content: center;
     align-items: center;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     background: var(--main);
 }
 
@@ -390,7 +390,8 @@ body::before {
         height: auto;
 
         left: 50%;
-        top: 10%;
+        top: 35%;
+
         transform: translate(-50%, -50%) rotate(-33deg);
     }
 
