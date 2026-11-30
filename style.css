@@ -2,6 +2,7 @@
 :root {
     --main: #100D0D;
     --burgundy: #241010;
+    --type-burgundy: #64152B; 
     --crimson: #8F092A;
     --highlight: #C20D3D;
 
@@ -340,15 +341,9 @@ body::before {
     height: auto;
     object-fit: contain;
     z-index: 3;
+    opacity: 0.55;
 
-    clip-path: polygon(
-        35% 35%,
-        75% 15%,
-        100% 40%,
-        85% 75%,
-        50% 90%,
-        25% 65%
-    );
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
 }
 
 .hero-chilli,
@@ -371,13 +366,16 @@ body::before {
     line-height: 0.72;
     letter-spacing: 3px;
 
-    color: var(--cream);
+    color: var(--type-burgundy);
     text-align: center;
     margin: 0;
 
     text-shadow:
-        0 4px 0 rgba(143, 9, 42, 0.5),
-        0 0 30px rgba(194, 13, 61, 0.2);
+    1px 1px 0 #4A1020,
+    2px 2px 0 #3D0D1A,
+    3px 3px 0 #2B0A15,
+    4px 5px 8px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(143, 9, 42, 0.16);
 }
 
 @media screen and (max-width: 600px) {
@@ -394,7 +392,7 @@ body::before {
         height: auto;
 
         left: 50%;
-        top: 35%;
+        top: 40%;
 
         transform: translate(-50%, -50%) rotate(0deg);
     }
@@ -402,6 +400,14 @@ body::before {
     .hero h1 {
     position: relative;
     z-index: 2;
+    color: var(--type-burgundy);
+
+    text-shadow:
+    1px 1px 0 #4A1020,
+    2px 2px 0 #3D0D1A,
+    3px 3px 0 #2B0A15,
+    4px 5px 8px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(143, 9, 42, 0.16);
 
     width: 100%;
     display: flex;
@@ -409,7 +415,7 @@ body::before {
     align-items: center;
 
     font-family: "Bebas Neue", sans-serif;
-    font-size: clamp(165px, 58vw, 220px);
+    font-size: clamp(175px, 62vw, 230px);
     font-weight: 400;
     line-height: 0.72;
     letter-spacing: 2px;
@@ -417,6 +423,7 @@ body::before {
     white-space: nowrap;
     text-align: center;
     transform: translateY(-25px);
+
 }
 
 .hero h1 span {
@@ -427,7 +434,7 @@ body::before {
 
 .hero h1 span:first-child {
     position: relative;
-    top: -40px;
+    top: -60px;
     transform: scaleX(1.14);
 }
 
