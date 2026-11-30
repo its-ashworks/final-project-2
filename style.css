@@ -341,7 +341,6 @@ body::before {
     object-fit: contain;
     z-index: 3;
 
-    /* We'll adjust this clipping shape */
     clip-path: polygon(
         35% 35%,
         75% 15%,
@@ -354,7 +353,7 @@ body::before {
 
 .hero-chilli,
 .hero-chilli-front {
-    transform: rotate(-33deg);
+    transform: rotate(0deg);
     transform-origin: center;
 }
 
@@ -362,12 +361,17 @@ body::before {
     position: relative;
     z-index: 2;
 
-    font-family: "Mukta", sans-serif;
-    font-size: clamp(110px, 20vw, 230px);
-    font-weight: 800;
-    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-    color: #FFF0D9;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(130px, 22vw, 250px);
+    font-weight: 400;
+    line-height: 0.72;
+    letter-spacing: 3px;
+
+    color: var(--cream);
     text-align: center;
     margin: 0;
 
@@ -385,19 +389,51 @@ body::before {
 
     .hero-chilli,
     .hero-chilli-front {
-        width: 180vw;
+        width: 90vw;
         max-width: none;
         height: auto;
 
         left: 50%;
         top: 35%;
 
-        transform: translate(-50%, -50%) rotate(-33deg);
+        transform: translate(-50%, -50%) rotate(0deg);
     }
 
     .hero h1 {
-        font-size: clamp(85px, 24vw, 145px);
-        white-space: nowrap;
-        z-index: 2;
-    }
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(165px, 58vw, 220px);
+    font-weight: 400;
+    line-height: 0.72;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+    text-align: center;
+    transform: translateY(-25px);
+}
+
+.hero h1 span {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.hero h1 span:first-child {
+    position: relative;
+    top: -40px;
+    transform: scaleX(1.14);
+}
+
+.hero h1 span:last-child {
+    position: relative;
+    top: -5px;
+    transform: scaleX(1.14);
+}
 }
